@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Brigadistas Comunitarios | Protección Civil Jalisco</title>
+    <style>
+        /* ===== RESET Y VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #003366;
+            --secondary: #FF6600;
+            --accent: #00A88F;
+            --light: #F5F5F5;
+            --gray: #666666;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER Y NAVEGACIÓN ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary), #001a33);
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            background-color: var(--white);
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: var(--secondary);
+            font-weight: 300;
+            font-size: 0.9rem;
+            display: block;
+        }
+
+        /* Menú de navegación */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+
+        nav ul li a.active {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--white);
+        }
+
+        /* ===== BOTONES Y ELEMENTOS COMUNES ===== */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #e65c00;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.9), rgba(0, 26, 51, 0.9)), url('https://images.unsplash.com/photo-1582131503261-f0c4a1fbe671?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== CARDS Y SECCIONES ===== */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* ===== FORMULARIOS ===== */
+        .form-container {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        /* ===== TABLAS Y DATOS ===== */
+        .table-container {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        /* ===== GRÁFICAS (SIMULADAS) ===== */
+        .chart-container {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+
+        .chart-bars {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 300px;
+            margin-top: 2rem;
+        }
+
+        .bar-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 80px;
+        }
+
+        .bar {
+            width: 40px;
+            background: linear-gradient(to top, var(--primary), var(--accent));
+            border-radius: 5px 5px 0 0;
+            transition: height 0.3s ease;
+            cursor: pointer;
+        }
+
+        .bar:hover {
+            background: var(--secondary);
+        }
+
+        .bar-label {
+            margin-top: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* ===== GALERÍA DE IMÁGENES ===== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 200px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 51, 102, 0.9);
+            color: var(--white);
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #335577;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background: var(--primary);
+                padding: 1rem;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER Y NAVEGACIÓN -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <!-- Imagen simulada con Font Awesome (se cargará desde CDN) -->
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                <i class="fas fa-shield-alt" style="font-size: 2.5rem; color: var(--secondary);"></i>
+                <div>
+                    <h1>Brigadistas Comunitarios</h1>
+                    <span>Protección Civil Jalisco</span>
+                </div>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#inicio" class="active">Inicio</a></li>
+                    <li><a href="#cursos">Cursos</a></li>
+                    <li><a href="#registro">Registro</a></li>
+                    <li><a href="#estadisticas">Estadísticas</a></li>
+                    <li><a href="#reportes">Reportes</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#login" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Iniciar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION / INICIO -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h2>Sistema de Registro y Evaluación de Cursos de Protección Civil</h2>
+            <p>Optimizamos la gestión de datos, estadísticas y toma de decisiones para la capacitación comunitaria en escuelas primarias y secundarias de Jalisco.</p>
+            <a href="#registro" class="btn btn-primary">Registrar nuevo curso</a>
+            <a href="#estadisticas" class="btn btn-secondary">Ver estadísticas</a>
+            
+            <div class="hero-stats" id="statsContainer">
+                <!-- Las estadísticas se cargarán dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CURSOS -->
+    <section id="cursos" class="container" style="padding: 4rem 0;">
+        <h2 class="section-title">Cursos disponibles</h2>
+        <div class="cards-grid" id="cursosContainer">
+            <!-- Los cursos se cargarán dinámicamente -->
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE REGISTRO -->
+    <section id="registro" class="container" style="padding: 4rem 0;">
+        <h2 class="section-title">Registro de curso impartido</h2>
+        <div class="form-container">
+            <form id="registroForm">
+                <div class="form-group">
+                    <label for="plantel">Plantel escolar</label>
+                    <select id="plantel" required>
+                        <option value="">Seleccione una escuela</option>
+                        <option value="esc1">Esc. Primaria "Benito Juárez"</option>
+                        <option value="esc2">Esc. Secundaria Técnica #28</option>
+                        <option value="esc3">Esc. Primaria "18 de Marzo"</option>
+                        <option value="esc4">Esc. Secundaria Mixta #45</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fecha">Fecha del curso</label>
+                    <input type="date" id="fecha" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="instructor">Instructor responsable</label>
+                    <input type="text" id="instructor" placeholder="Nombre completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nivel">Nivel escolar</label>
+                    <select id="nivel" required>
+                        <option value="">Seleccione</option>
+                        <option value="primaria">Primaria</option>
+                        <option value="secundaria">Secundaria</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="participantes">Número de participantes</label>
+                    <input type="number" id="participantes" min="1" max="100" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hombres">Cantidad de hombres</label>
+                    <input type="number" id="hombres" min="0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mujeres">Cantidad de mujeres</label>
+                    <input type="number" id="mujeres" min="0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="observaciones">Observaciones</label>
+                    <textarea id="observaciones" rows="3" placeholder="Medidas de seguridad, incidencias, etc."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="evidencia">Subir evidencia (foto)</label>
+                    <input type="file" id="evidencia" accept="image/*">
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Guardar registro</button>
+            </form>
+            <div id="formMessage" style="margin-top: 1rem; text-align: center;"></div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE ESTADÍSTICAS -->
+    <section id="estadisticas" class="container" style="padding: 4rem 0;">
+        <h2 class="section-title">Estadísticas de capacitación</h2>
+        
+        <!-- Gráfica de barras simulada -->
+        <div class="chart-container">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Participantes por mes</h3>
+            <div class="chart-bars" id="chartBars">
+                <!-- Las barras se generarán con JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Tabla de datos recientes -->
+        <div class="table-container">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Últimos registros</h3>
+            <table id="registrosTable">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Plantel</th>
+                        <th>Nivel</th>
+                        <th>Participantes</th>
+                        <th>H/M</th>
+                        <th>Instructor</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaRegistrosBody">
+                    <!-- Se llenará con JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE REPORTES -->
+    <section id="reportes" class="container" style="padding: 4rem 0;">
+        <h2 class="section-title">Generar reportes</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-file-pdf"></i></div>
+                <h3>Reporte mensual</h3>
+                <p>Genera un reporte detallado con estadísticas del mes seleccionado.</p>
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="alert('Reporte mensual generado (simulación)')">Generar PDF</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-file-excel"></i></div>
+                <h3>Reporte por plantel</h3>
+                <p>Exporta los datos de un plantel específico a Excel.</p>
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="alert('Reporte por plantel generado (simulación)')">Exportar Excel</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Reporte anual</h3>
+                <p>Visualiza el comportamiento anual de capacitaciones.</p>
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="alert('Reporte anual generado (simulación)')">Ver gráficas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DE EVIDENCIAS -->
+    <section id="galeria" class="container" style="padding: 4rem 0;">
+        <h2 class="section-title">Galería de evidencias</h2>
+        <div class="gallery" id="galeriaContainer">
+            <!-- Las imágenes se cargarán dinámicamente -->
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. 18 de Marzo 750, Guadalajara, Jal.</li>
+                        <li><i class="fas fa-phone"></i> (33) 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> brigadistas@pcjalisco.gob.mx</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Enlaces de interés</h4>
+                    <ul>
+                        <li><a href="#">Protección Civil Jalisco</a></li>
+                        <li><a href="#">Gobierno del Estado</a></li>
+                        <li><a href="#">CENAPRED</a></li>
+                        <li><a href="#">Aviso de privacidad</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Horario de atención</h4>
+                    <ul>
+                        <li>Lunes a viernes: 9:00 - 18:00</li>
+                        <li>Sábados: 9:00 - 14:00</li>
+                        <li>Domingos: Cerrado</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div style="display: flex; gap: 1rem; font-size: 1.5rem;">
+                        <a href="#" style="color: white;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 Plataforma de Brigadistas Comunitarios - Unidad Estatal de Protección Civil y Bomberos Jalisco. Todos los derechos reservados.</p>
+                <p style="margin-top: 0.5rem;">Desarrollado como proyecto académico - UDGVIRTUAL</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS PRINCIPALES -->
+    <script>
+        // ===== DATOS DE EJEMPLO =====
+        const cursosData = [
+            { id: 1, nombre: 'Prevención de accidentes en el hogar', nivel: 'Primaria', duracion: '2 horas' },
+            { id: 2, nombre: 'Plan familiar de protección civil', nivel: 'Secundaria', duracion: '3 horas' },
+            { id: 3, nombre: 'Qué son los desastres', nivel: 'Primaria', duracion: '1.5 horas' },
+            { id: 4, nombre: 'Primeros auxilios básicos', nivel: 'Secundaria', duracion: '4 horas' }
+        ];
+
+        const registrosEjemplo = [
+            { fecha: '2024-02-15', plantel: 'Esc. Primaria "Benito Juárez"', nivel: 'Primaria', total: 45, hombres: 22, mujeres: 23, instructor: 'Alfonso Parra' },
+            { fecha: '2024-02-20', plantel: 'Esc. Secundaria Técnica #28', nivel: 'Secundaria', total: 38, hombres: 20, mujeres: 18, instructor: 'Haydee Magaña' },
+            { fecha: '2024-02-25', plantel: 'Esc. Primaria "18 de Marzo"', nivel: 'Primaria', total: 52, hombres: 28, mujeres: 24, instructor: 'Luis Lomas' },
+            { fecha: '2024-03-02', plantel: 'Esc. Secundaria Mixta #45', nivel: 'Secundaria', total: 41, hombres: 19, mujeres: 22, instructor: 'Alfonso Parra' }
+        ];
+
+        const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+        const participantesPorMes = [0, 45, 38, 52, 41, 63, 58, 72, 68, 55, 47, 38]; // Valores simulados
+
+        // ===== FUNCIÓN PARA ACTUALIZAR ESTADÍSTICAS =====
+        function actualizarEstadisticas() {
+            // Calcular totales
+            const totalParticipantes = registrosEjemplo.reduce((sum, r) => sum + r.total, 0);
+            const totalHombres = registrosEjemplo.reduce((sum, r) => sum + r.hombres, 0);
+            const totalMujeres = registrosEjemplo.reduce((sum, r) => sum + r.mujeres, 0);
+            const totalCursos = registrosEjemplo.length;
+
+            // Actualizar hero stats
+            const statsContainer = document.getElementById('statsContainer');
+            if (statsContainer) {
+                statsContainer.innerHTML = `
+                    <div class="stat-item">
+                        <div class="stat-number">${totalCursos}</div>
+                        <div class="stat-label">Cursos impartidos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${totalParticipantes}</div>
+                        <div class="stat-label">Participantes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${Math.round(totalHombres/totalCursos)}/${Math.round(totalMujeres/totalCursos)}</div>
+                        <div class="stat-label">Prom. H/M por curso</div>
+                    </div>
+                `;
+            }
+        }
+
+        // ===== CARGAR CURSOS =====
+        function cargarCursos() {
+            const container = document.getElementById('cursosContainer');
+            if (container) {
+                container.innerHTML = cursosData.map(curso => `
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <h3>${curso.nombre}</h3>
+                        <p><strong>Nivel:</strong> ${curso.nivel}</p>
+                        <p><strong>Duración:</strong> ${curso.duracion}</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="alert('Información del curso: ${curso.nombre}')">Ver detalles</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ===== GENERAR GRÁFICA DE BARRAS =====
+        function generarGrafica() {
+            const chartContainer = document.getElementById('chartBars');
+            if (chartContainer) {
+                // Encontrar el valor máximo para escalar las barras
+                const maxValor = Math.max(...participantesPorMes.filter(v => v > 0));
+                
+                chartContainer.innerHTML = meses.map((mes, index) => {
+                    const valor = participantesPorMes[index];
+                    if (valor === 0) return ''; // No mostrar meses sin datos
+                    
+                    const altura = (valor / maxValor) * 200; // Altura máxima 200px
+                    
+                    return `
+                        <div class="bar-item">
+                            <div class="bar" style="height: ${altura}px;" title="${valor} participantes"></div>
+                            <span class="bar-label">${mes}</span>
+                            <span style="font-size: 0.8rem;">${valor}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // ===== CARGAR TABLA DE REGISTROS =====
+        function cargarTablaRegistros() {
+            const tbody = document.getElementById('tablaRegistrosBody');
+            if (tbody) {
+                tbody.innerHTML = registrosEjemplo.map(reg => `
+                    <tr>
+                        <td>${new Date(reg.fecha).toLocaleDateString('es-MX')}</td>
+                        <td>${reg.plantel}</td>
+                        <td>${reg.nivel}</td>
+                        <td>${reg.total}</td>
+                        <td>${reg.hombres}/${reg.mujeres}</td>
+                        <td>${reg.instructor}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // ===== CARGAR GALERÍA =====
+        function cargarGaleria() {
+            const galeria = document.getElementById('galeriaContainer');
+            if (galeria) {
+                // Usando imágenes de placeholder (Unsplash)
+                const imagenes = [
+                    { url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60', titulo: 'Curso en primaria' },
+                    { url: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60', titulo: 'Simulacro escolar' },
+                    { url: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60', titulo: 'Capacitación a docentes' },
+                    { url: 'https://images.unsplash.com/photo-1503676260728-51778066298e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60', titulo: 'Entrega de constancias' },
+                    { url: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60', titulo: 'Taller para padres' },
+                    { url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60', titulo: 'Alumnos participando' }
+                ];
+                
+                galeria.innerHTML = imagenes.map(img => `
+                    <div class="gallery-item">
+                        <img src="${img.url}" alt="${img.titulo}" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>${img.titulo}</h4>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ===== MANEJADOR DEL FORMULARIO =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registroForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Validar que la suma de hombres y mujeres coincida con total
+                    const total = parseInt(document.getElementById('participantes').value);
+                    const hombres = parseInt(document.getElementById('hombres').value);
+                    const mujeres = parseInt(document.getElementById('mujeres').value);
+                    
+                    if (hombres + mujeres !== total) {
+                        document.getElementById('formMessage').innerHTML = '<p style="color: red;">Error: La suma de hombres y mujeres debe ser igual al total de participantes.</p>';
+                        return;
+                    }
+                    
+                    // Simular guardado exitoso
+                    document.getElementById('formMessage').innerHTML = '<p style="color: green;">✓ Registro guardado exitosamente (simulación)</p>';
+                    
+                    // Limpiar formulario (opcional)
+                    // form.reset();
+                    
+                    // Ocultar mensaje después de 3 segundos
+                    setTimeout(() => {
+                        document.getElementById('formMessage').innerHTML = '';
+                    }, 3000);
+                });
+            }
+
+            // Menú móvil
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+            
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener('click', function() {
+                    const navUl = mainNav.querySelector('ul');
+                    navUl.classList.toggle('show');
+                });
+            }
+
+            // Navegación suave
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                        
+                        // Actualizar clase activa en menú
+                        document.querySelectorAll('nav ul li a').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                        
+                        // Cerrar menú móvil si está abierto
+                        const navUl = mainNav.querySelector('ul');
+                        if (navUl.classList.contains('show')) {
+                            navUl.classList.remove('show');
+                        }
+                    }
+                });
+            });
+
+            // Cargar todos los datos dinámicos
+            actualizarEstadisticas();
+            cargarCursos();
+            generarGrafica();
+            cargarTablaRegistros();
+            cargarGaleria();
+        });
+    </script>
+</body>
+</html>
